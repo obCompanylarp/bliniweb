@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blini | Premium Windows & Doors</title>
+    
+    <!-- Google Fonts: Outfit for an ultra-modern, geometric, luxury architectural look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8', // Vibrant Light Blue
+                            500: '#0ea5e9', // Core Primary
+                            600: '#0284c7', // Hover state
+                            900: '#0c4a6e',
+                        },
+                        surface: '#ffffff',
+                        surfaceAlt: '#f8fafc'
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(14, 165, 233, 0.15)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+
+        /* Glassmorphism Navbar */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Image Framing & Zoom */
+        .img-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+        .img-wrapper img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .img-wrapper:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0) scale(1) !important;
+        }
+
+        /* Staggered delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Custom text gradient */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #0ea5e9, #38bdf8);
+        }
+
+        /* Animated underline for links */
+        .hover-underline {
+            position: relative;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        .hover-underline:hover::after, .hover-underline.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6">
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="relative z-10 flex-shrink-0 group">
+                    <!-- Using only the requested logo.jpg -->
+                    <img src="logo.jpg" alt="Blini Logo" class="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/300x100/ffffff/0ea5e9?text=BLINI'">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-12">
+                    <div class="flex space-x-10">
+                        <a href="#about" class="text-slate-800 hover:text-brand-500 text-sm font-medium tracking-widest uppercase transition-colors hover-underline" data-i18n="nav_about">About</a>
+                        <a href="#services" class="text-slate-800 hover:text-brand-500 text-sm font-medium tracking-widest uppercase transition-colors hover-underline" data-i18n="nav_services">Services</a>
+                        <a href="#portfolio" class="text-slate-800 hover:text-brand-500 text-sm font-medium tracking-widest uppercase transition-colors hover-underline" data-i18n="nav_portfolio">Portfolio</a>
+                        <a href="#contact" class="text-slate-800 hover:text-brand-500 text-sm font-medium tracking-widest uppercase transition-colors hover-underline" data-i18n="nav_contact">Contact</a>
+                    </div>
+                    
+                    <!-- Premium Language Switcher -->
+                    <div class="flex items-center bg-surfaceAlt rounded-full p-1 border border-slate-100 shadow-sm">
+                        <button onclick="changeLanguage('en')" id="btn-en" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 text-slate-400 hover:text-brand-500">EN</button>
+                        <button onclick="changeLanguage('sq')" id="btn-sq" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 text-slate-400 hover:text-brand-500">SQ</button>
+                        <button onclick="changeLanguage('de')" id="btn-de" class="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-300 text-slate-400 hover:text-brand-500">DE</button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-900 z-10 focus:outline-none">
+                    <i class="ph ph-list text-3xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white/95 backdrop-blur-md z-0 hidden flex-col justify-center items-center opacity-0 transition-opacity duration-300">
+            <div class="flex flex-col items-center space-y-8 text-center">
+                <a href="#about" class="text-3xl font-light text-slate-900 hover:text-brand-500 tracking-wide mobile-link" data-i18n="nav_about">About</a>
+                <a href="#services" class="text-3xl font-light text-slate-900 hover:text-brand-500 tracking-wide mobile-link" data-i18n="nav_services">Services</a>
+                <a href="#portfolio" class="text-3xl font-light text-slate-900 hover:text-brand-500 tracking-wide mobile-link" data-i18n="nav_portfolio">Portfolio</a>
+                <a href="#contact" class="text-3xl font-light text-slate-900 hover:text-brand-500 tracking-wide mobile-link" data-i18n="nav_contact">Contact</a>
+                
+                <div class="flex space-x-4 pt-8">
+                    <button onclick="changeLanguage('en')" class="px-6 py-2 rounded-full border border-slate-200 text-sm font-bold text-slate-700">EN</button>
+                    <button onclick="changeLanguage('sq')" class="px-6 py-2 rounded-full border border-slate-200 text-sm font-bold text-slate-700">SQ</button>
+                    <button onclick="changeLanguage('de')" class="px-6 py-2 rounded-full border border-slate-200 text-sm font-bold text-slate-700">DE</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative h-screen w-full flex items-center pt-20 overflow-hidden bg-brand-50">
+        <div class="absolute inset-0 z-0">
+            <!-- High-res Unsplash image for a $1M look -->
+            <img id="hero-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2500&q=100" alt="Luxury Architecture" class="w-full h-[120%] object-cover object-center transform -translate-y-10">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="w-full md:w-3/5 reveal-left">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white shadow-sm border border-brand-100 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-brand-600" data-i18n="hero_kicker">Premium Quality</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl lg:text-[7rem] font-bold text-slate-900 leading-[0.9] tracking-tighter mb-8">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-500" data-i18n="hero_title_1">Elegance</span>
+                    <span class="block" data-i18n="hero_title_2">In Every Frame.</span>
+                </h1>
+                
+                <p class="text-lg md:text-2xl text-slate-600 font-light max-w-xl mb-12 leading-relaxed" data-i18n="hero_subtitle">
+                    Transforming spaces with state-of-the-art windows, elegant doors, and modern glass structures.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="#contact" class="group relative px-8 py-4 bg-slate-900 text-white rounded-full overflow-hidden shadow-xl shadow-slate-900/20 hover:shadow-brand-500/30 transition-all duration-300">
+                        <div class="absolute inset-0 w-0 bg-brand-500 transition-all duration-500 ease-out group-hover:w-full"></div>
+                        <span class="relative flex items-center gap-2 font-medium tracking-wide">
+                            <span data-i18n="hero_btn">Get in Touch</span>
+                            <i class="ph ph-arrow-right text-xl group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 text-slate-900 font-medium tracking-wide hover:text-brand-500 transition-colors flex items-center gap-2">
+                        <i class="ph ph-play-circle text-2xl"></i>
+                        <span data-i18n="hero_btn_alt">View Projects</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Aesthetic Floating Elements for premium feel -->
+            <div class="hidden md:block w-2/5 relative h-full reveal-right delay-200">
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[300px] h-[400px] bg-white p-4 rounded-3xl shadow-premium rotate-3 transform hover:rotate-0 transition-transform duration-700">
+                    <div class="w-full h-full rounded-2xl overflow-hidden relative group">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Detail">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="relative z-20 -mt-16 max-w-[90rem] mx-auto px-6 md:px-12 reveal-up">
+        <div class="bg-white rounded-3xl shadow-premium border border-slate-100 p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-8 backdrop-blur-xl">
+            <div class="flex items-center gap-6">
+                <h3 class="text-5xl font-bold text-brand-500">10<span class="text-3xl">+</span></h3>
+                <p class="text-sm font-semibold text-slate-500 uppercase tracking-widest leading-tight" data-i18n="stat_1">Years of<br>Excellence</p>
+            </div>
+            <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+            <div class="flex items-center gap-6">
+                <h3 class="text-5xl font-bold text-brand-500">100<span class="text-3xl">%</span></h3>
+                <p class="text-sm font-semibold text-slate-500 uppercase tracking-widest leading-tight" data-i18n="stat_2">Premium<br>Materials</p>
+            </div>
+            <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+            <div class="flex items-center gap-6">
+                <h3 class="text-5xl font-bold text-brand-500"><i class="ph ph-shield-check"></i></h3>
+                <p class="text-sm font-semibold text-slate-500 uppercase tracking-widest leading-tight" data-i18n="stat_3">Maximum<br>Security</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="py-32 bg-white relative overflow-hidden">
+        <!-- Massive background typography -->
+        <div class="absolute top-1/2 left-0 -translate-y-1/2 text-[15rem] font-bold text-slate-50 opacity-50 whitespace-nowrap z-0 pointer-events-none">BLINI PREMIUM</div>
+        
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="img-wrapper rounded-3xl shadow-2xl h-[600px] w-full reveal-scale">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=100" alt="Blini Craftsmanship" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="reveal-right">
+                    <h2 class="text-sm font-semibold text-brand-500 tracking-widest uppercase mb-4" data-i18n="about_kicker">The Blini Standard</h2>
+                    <h3 class="text-4xl md:text-6xl font-bold text-slate-900 mb-8 leading-tight tracking-tight" data-i18n="about_title">Crafting Architectural Excellence.</h3>
+                    
+                    <p class="text-xl text-slate-600 mb-8 leading-relaxed font-light" data-i18n="about_text_1">
+                        At Blini, we are dedicated to redefining modern living spaces through unparalleled craftsmanship. We specialize in the design, manufacturing, and installation of premium doors, windows, and sophisticated glass extensions.
+                    </p>
+                    <p class="text-lg text-slate-500 leading-relaxed font-light border-l-2 border-brand-500 pl-6" data-i18n="about_text_2">
+                        Combining European engineering standards with flawless aesthetics, our products guarantee maximum security, superior thermal insulation, and a timeless visual appeal that elevates any property.
+                    </p>
+                    
+                    <div class="mt-12">
+                        <img src="logo.jpg" alt="Blini" class="h-8 grayscale opacity-50">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-surfaceAlt border-y border-slate-100">
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal-up">
+                <div class="max-w-2xl">
+                    <h2 class="text-sm font-semibold text-brand-500 tracking-widest uppercase mb-4" data-i18n="srv_kicker">Expertise</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight" data-i18n="srv_title">Premium Solutions for Your Home.</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-white p-12 rounded-3xl shadow-sm hover:shadow-premium transition-all duration-500 reveal-up border border-slate-100 relative overflow-hidden cursor-pointer">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mb-8 text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors duration-500">
+                        <i class="ph ph-windows text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4 tracking-tight" data-i18n="srv_1_title">Alu & PVC Windows</h4>
+                    <p class="text-slate-500 font-light leading-relaxed" data-i18n="srv_1_desc">High-performance windows offering expansive views, exceptional energy efficiency, and modern acoustic insulation.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-white p-12 rounded-3xl shadow-sm hover:shadow-premium transition-all duration-500 reveal-up delay-100 border border-slate-100 relative overflow-hidden cursor-pointer">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mb-8 text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors duration-500">
+                        <i class="ph ph-door text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4 tracking-tight" data-i18n="srv_2_title">Elegant Doors</h4>
+                    <p class="text-slate-500 font-light leading-relaxed" data-i18n="srv_2_desc">Secure, durable, and architecturally stunning entry and sliding doors tailored to complement your property's aesthetics.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-white p-12 rounded-3xl shadow-sm hover:shadow-premium transition-all duration-500 reveal-up delay-200 border border-slate-100 relative overflow-hidden cursor-pointer">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-brand-500 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mb-8 text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors duration-500">
+                        <i class="ph ph-house-line text-3xl"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4 tracking-tight" data-i18n="srv_3_title">Glass Extensions</h4>
+                    <p class="text-slate-500 font-light leading-relaxed" data-i18n="srv_3_desc">Bespoke conservatories and glass structures that seamlessly blend indoor comfort with outdoor beauty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-32 bg-white">
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal-up">
+                <div class="max-w-2xl">
+                    <h2 class="text-sm font-semibold text-brand-500 tracking-widest uppercase mb-4" data-i18n="port_kicker">Selected Works</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight" data-i18n="port_title">Architectural Highlights.</h3>
+                </div>
+                <div class="mt-8 md:mt-0">
+                    <a href="https://www.facebook.com/people/Blini-Dyer-dhe-Dritare/100063524561783/" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 border border-slate-200 rounded-full text-slate-900 font-medium hover:bg-slate-50 hover:border-slate-300 transition-all group">
+                        <span data-i18n="port_link">View more on Facebook</span>
+                        <i class="ph ph-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CSS Grid Gallery - High Res Unsplash Images -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <!-- Large Item -->
+                <div class="lg:col-span-2 lg:row-span-2 img-wrapper rounded-3xl h-[400px] lg:h-[800px] reveal-up group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?auto=format&fit=crop&w=1600&q=100" alt="Modern Glass Facade">
+                    <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-slate-900/40 transition-colors duration-500"></div>
+                    <div class="absolute bottom-0 left-0 p-8 lg:p-12 transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <h4 class="text-white text-2xl lg:text-3xl font-bold mb-2" data-i18n="gal_1">Panoramic Glass Facades</h4>
+                        <p class="text-white/80 font-light">Custom Installation</p>
+                    </div>
+                </div>
+                
+                <!-- Grid Items -->
+                <div class="img-wrapper rounded-3xl h-[300px] lg:h-[388px] reveal-up delay-100 group relative">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=100" alt="Premium Doors">
+                    <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-colors duration-500"></div>
+                </div>
+                
+                <div class="img-wrapper rounded-3xl h-[300px] lg:h-[388px] reveal-up delay-200 group relative">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=100" alt="Residential Windows">
+                    <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-colors duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Abstract background element -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-300/10 rounded-full blur-[100px] pointer-events-none translate-y-1/3 -translate-x-1/4"></div>
+
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                
+                <!-- Contact Info Left -->
+                <div class="reveal-right">
+                    <h2 class="text-sm font-semibold text-brand-400 tracking-widest uppercase mb-4" data-i18n="contact_kicker">Connect</h2>
+                    <h3 class="text-5xl md:text-7xl font-bold mb-8 tracking-tighter" data-i18n="contact_title">Let's build<br>your vision.</h3>
+                    <p class="text-xl text-slate-400 mb-16 font-light max-w-md" data-i18n="contact_subtitle">Reach out to discuss your architectural requirements and receive a premium consultation.</p>
+                    
+                    <div class="space-y-10">
+                        <div class="flex items-start gap-6 group">
+                            <div class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                                <i class="ph ph-map-pin text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-white tracking-wide" data-i18n="contact_lbl_address">Headquarters</h4>
+                                <p class="text-slate-400 font-light mt-1 text-lg">Rr. Driton Islami<br>Ferizaj, Kosovo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-6 group">
+                            <div class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                                <i class="ph ph-phone text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-white tracking-wide" data-i18n="contact_lbl_phone">Direct Line</h4>
+                                <div class="text-slate-400 font-light mt-1 text-lg flex flex-col gap-1">
+                                    <a href="tel:+38344360012" class="hover:text-brand-400 transition-colors">+383 44 360 012</a>
+                                    <a href="tel:+38348360012" class="hover:text-brand-400 transition-colors">+383 48 360 012</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-6 group">
+                            <div class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                                <i class="ph ph-envelope-simple text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-white tracking-wide" data-i18n="contact_lbl_email">Digital</h4>
+                                <p class="text-slate-400 font-light mt-1 text-lg">
+                                    <a href="mailto:blinishpk.ks@gmail.com" class="hover:text-brand-400 transition-colors">blinishpk.ks@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 flex gap-4">
+                        <a href="https://www.facebook.com/people/Blini-Dyer-dhe-Dritare/100063524561783/" target="_blank" class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all duration-300">
+                            <i class="ph ph-facebook-logo text-2xl"></i>
+                        </a>
+                        <a href="https://instagram.com/blini.shqpk" target="_blank" class="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-all duration-300">
+                            <i class="ph ph-instagram-logo text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map Right (Minimalist Styling) -->
+                <div class="w-full h-[500px] lg:h-auto rounded-3xl overflow-hidden reveal-left border border-white/10 relative">
+                     <!-- Cover div to make map un-interactive initially so it doesn't break scroll -->
+                    <div class="absolute inset-0 bg-transparent z-10" onmousedown="this.style.pointerEvents='none'"></div>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2944.5932599725835!2d21.1464!3d42.3734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDIyJzI0LjIiTiAyMcKwMDgnNDcuMCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; filter: grayscale(100%) contrast(1.2) opacity(0.8);" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="w-full h-full object-cover">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-500 py-12 border-t border-white/5">
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <!-- Text logo for pure minimalism -->
+                <span class="text-2xl font-bold tracking-tighter text-white">BLINI</span>
+                <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+                <span class="font-light text-sm tracking-wide" data-i18n="footer_rights">© 2026 All rights reserved.</span>
+            </div>
+            <div class="flex gap-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#about" class="hover:text-brand-400 transition-colors" data-i18n="nav_about">About</a>
+                <a href="#services" class="hover:text-brand-400 transition-colors" data-i18n="nav_services">Services</a>
+                <a href="#portfolio" class="hover:text-brand-400 transition-colors" data-i18n="nav_portfolio">Portfolio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Translations Dictionary (EN, SQ, DE) ---
+        const translations = {
+            en: {
+                nav_about: "About", nav_services: "Services", nav_portfolio: "Portfolio", nav_contact: "Contact",
+                hero_kicker: "Premium Quality", hero_title_1: "Elegance", hero_title_2: "In Every Frame.", hero_subtitle: "Transforming spaces with state-of-the-art windows, elegant doors, and modern glass structures.",
+                hero_btn: "Get in Touch", hero_btn_alt: "View Projects",
+                stat_1: "Years of<br>Excellence", stat_2: "Premium<br>Materials", stat_3: "Maximum<br>Security",
+                about_kicker: "The Blini Standard", about_title: "Crafting Architectural Excellence.", 
+                about_text_1: "At Blini, we are dedicated to redefining modern living spaces through unparalleled craftsmanship. We specialize in the design, manufacturing, and installation of premium doors, windows, and sophisticated glass extensions.",
+                about_text_2: "Combining European engineering standards with flawless aesthetics, our products guarantee maximum security, superior thermal insulation, and a timeless visual appeal that elevates any property.",
+                srv_kicker: "Expertise", srv_title: "Premium Solutions for Your Home.",
+                srv_1_title: "Alu & PVC Windows", srv_1_desc: "High-performance windows offering expansive views, exceptional energy efficiency, and modern acoustic insulation.",
+                srv_2_title: "Elegant Doors", srv_2_desc: "Secure, durable, and architecturally stunning entry and sliding doors tailored to complement your property's aesthetics.",
+                srv_3_title: "Glass Extensions", srv_3_desc: "Bespoke conservatories and glass structures that seamlessly blend indoor comfort with outdoor beauty.",
+                port_kicker: "Selected Works", port_title: "Architectural Highlights.", port_link: "View more on Facebook", gal_1: "Panoramic Glass Facades",
+                contact_kicker: "Connect", contact_title: "Let's build\nyour vision.", contact_subtitle: "Reach out to discuss your architectural requirements and receive a premium consultation.",
+                contact_lbl_address: "Headquarters", contact_lbl_phone: "Direct Line", contact_lbl_email: "Digital",
+                footer_rights: "© 2026 All rights reserved."
+            },
+            sq: {
+                nav_about: "Rreth Nesh", nav_services: "Shërbimet", nav_portfolio: "Portofoli", nav_contact: "Kontakt",
+                hero_kicker: "Cilësi Premium", hero_title_1: "Elegancë", hero_title_2: "Në Çdo Kornizë.", hero_subtitle: "Transformojmë hapësirat me dritare të fjalës së fundit, dyer elegante dhe struktura moderne xhami.",
+                hero_btn: "Na Kontaktoni", hero_btn_alt: "Shiko Projektet",
+                stat_1: "Vite<br>Ekselencë", stat_2: "Materiale<br>Premium", stat_3: "Siguri<br>Maksimale",
+                about_kicker: "Standardi Blini", about_title: "Përsosmëri Arkitektonike.", 
+                about_text_1: "Në Blini, jemi të përkushtuar të ridimensionojmë hapësirat moderne të jetesës përmes mjeshtërisë së pashembullt. Ne jemi të specializuar në dizajn, prodhim dhe instalim të dyerve, dritareve dhe shtesave të sofistikuara të xhamit.",
+                about_text_2: "Duke kombinuar standardet evropiane të inxhinierisë me estetikën e përsosur, produktet tona garantojnë siguri maksimale, izolim superior termik dhe një pamje vizuale të përjetshme që lartëson çdo pronë.",
+                srv_kicker: "Ekspertiza", srv_title: "Zgjidhje Premium për Shtëpinë Tuaj.",
+                srv_1_title: "Dritare Alu & PVC", srv_1_desc: "Dritare me performancë të lartë që ofrojnë pamje të gjera, efiçiencë të jashtëzakonshme energjetike dhe izolim modern akustik.",
+                srv_2_title: "Dyer Elegante", srv_2_desc: "Dyer hyrëse dhe rrëshqitëse të sigurta, të qëndrueshme dhe me pamje mahnitëse të përshtatura për estetikën e pronës suaj.",
+                srv_3_title: "Shtesa Xhami", srv_3_desc: "Tarraca dimërore dhe struktura xhami me porosi që shkrijnë rehatinë e brendshme me bukurinë e jashtme.",
+                port_kicker: "Punët e Zgjedhura", port_title: "Projektet Kryesore.", port_link: "Shiko më shumë në Facebook", gal_1: "Fasada Xhami Panoramike",
+                contact_kicker: "Lidhu", contact_title: "Të ndërtojmë\nvizionin tuaj.", contact_subtitle: "Na kontaktoni për të diskutuar kërkesat tuaja arkitektonike dhe për të marrë një konsultim premium.",
+                contact_lbl_address: "Zyra Qendrore", contact_lbl_phone: "Linja Direkte", contact_lbl_email: "Dixhitale",
+                footer_rights: "© 2026 Të gjitha të drejtat e rezervuara."
+            },
+            de: {
+                nav_about: "Über Uns", nav_services: "Leistungen", nav_portfolio: "Galerie", nav_contact: "Kontakt",
+                hero_kicker: "Premium-Qualität", hero_title_1: "Eleganz", hero_title_2: "In Jedem Rahmen.", hero_subtitle: "Wir verwandeln Räume mit modernsten Fenstern, eleganten Türen und modernen Glaskonstruktionen.",
+                hero_btn: "Kontakt", hero_btn_alt: "Projekte Ansehen",
+                stat_1: "Jahre<br>Exzellenz", stat_2: "Premium<br>Material", stat_3: "Maximale<br>Sicherheit",
+                about_kicker: "Der Blini Standard", about_title: "Architektonische Exzellenz.", 
+                about_text_1: "Bei Blini widmen wir uns der Neudefinition moderner Wohnräume durch beispiellose Handwerkskunst. Wir sind spezialisiert auf Design, Herstellung und Installation von Premium-Türen, Fenstern und anspruchsvollen Glasanbauten.",
+                about_text_2: "Durch die Kombination europäischer Ingenieurstandards mit makelloser Ästhetik garantieren unsere Produkte maximale Sicherheit, hervorragende Wärmedämmung und eine zeitlose optische Attraktivität.",
+                srv_kicker: "Expertise", srv_title: "Premium-Lösungen für Ihr Zuhause.",
+                srv_1_title: "Alu- & PVC-Fenster", srv_1_desc: "Hochleistungsfenster, die weite Ausblicke, außergewöhnliche Energieeffizienz und moderne Schalldämmung bieten.",
+                srv_2_title: "Elegante Türen", srv_2_desc: "Sichere, langlebige und architektonisch atemberaubende Eingangs- und Schiebetüren, maßgeschneidert für Ihr Anwesen.",
+                srv_3_title: "Glasanbauten", srv_3_desc: "Maßgeschneiderte Wintergärten und Glaskonstruktionen, die Innenkomfort nahtlos mit der Schönheit im Freien verbinden.",
+                port_kicker: "Ausgewählte Werke", port_title: "Architektonische Highlights.", port_link: "Mehr auf Facebook", gal_1: "Panorama-Glasfassaden",
+                contact_kicker: "Verbinden", contact_title: "Lassen Sie uns\nIhre Vision bauen.", contact_subtitle: "Kontaktieren Sie uns, um Ihre architektonischen Anforderungen zu besprechen und eine Premium-Beratung zu erhalten.",
+                contact_lbl_address: "Hauptsitz", contact_lbl_phone: "Direktleitung", contact_lbl_email: "Digital",
+                footer_rights: "© 2026 Alle Rechte vorbehalten."
+            }
+        };
+
+        // --- Language Switcher ---
+        function changeLanguage(lang) {
+            // Update Text
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    // Handle new lines in title/stats properly
+                    element.innerHTML = translations[lang][key]; 
+                }
+            });
+
+            // Update Toggle Button Styles (Desktop UI)
+            const langs = ['en', 'sq', 'de'];
+            langs.forEach(l => {
+                const btn = document.getElementById(`btn-${l}`);
+                if(btn) {
+                    if (l === lang) {
+                        btn.classList.add('bg-white', 'text-brand-500', 'shadow-sm');
+                        btn.classList.remove('text-slate-400');
+                    } else {
+                        btn.classList.remove('bg-white', 'text-brand-500', 'shadow-sm');
+                        btn.classList.add('text-slate-400');
+                    }
+                }
+            });
+            document.documentElement.lang = lang;
+        }
+
+        // --- Mobile Menu Logic ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('hidden');
+                // slight delay to allow display block to apply before opacity transition
+                setTimeout(() => {
+                    mobileMenu.classList.remove('opacity-0');
+                    document.body.style.overflow = 'hidden';
+                }, 10);
+                mobileBtn.innerHTML = '<i class="ph ph-x text-3xl"></i>';
+            } else {
+                mobileMenu.classList.add('opacity-0');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+                mobileBtn.innerHTML = '<i class="ph ph-list text-3xl"></i>';
+            }
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // --- Navbar Scroll & Parallax Effect ---
+        const navbar = document.getElementById('navbar');
+        const heroImg = document.getElementById('hero-img');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            
+            // Navbar glass effect
+            if (scrollPos > 50) {
+                navbar.classList.add('nav-glass', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('nav-glass', 'py-4');
+                navbar.classList.add('py-6');
+            }
+
+            // Subtle Hero Parallax
+            if (scrollPos < window.innerHeight && heroImg) {
+                heroImg.style.transform = `translateY(${scrollPos * 0.2}px)`;
+            }
+        });
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -100px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize state
+        window.onload = () => {
+            changeLanguage('en');
+            // Trigger visible classes for elements in viewport on load
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            }, 100);
+        };
+    </script>
+</body>
+</html>
